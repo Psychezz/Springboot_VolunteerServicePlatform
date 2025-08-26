@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.JifenhuizhangDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.JifenhuizhangEntity" id="jifenhuizhangMap">
+        <result property="huizhangbianhao" column="huizhangbianhao"/>
+        <result property="huizhangmingcheng" column="huizhangmingcheng"/>
+        <result property="huizhangtupian" column="huizhangtupian"/>
+        <result property="suoxujifen" column="suoxujifen"/>
+        <result property="huizhangshuliang" column="huizhangshuliang"/>
+        <result property="jiezhishijian" column="jiezhishijian"/>
+        <result property="fabushijian" column="fabushijian"/>
+        <result property="duihuanxiangqing" column="duihuanxiangqing"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.JifenhuizhangVO" >
+		SELECT * FROM jifenhuizhang  jifenhuizhang         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.JifenhuizhangVO" >
+		SELECT  jifenhuizhang.* FROM jifenhuizhang  jifenhuizhang 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.JifenhuizhangView" >
+
+		SELECT  jifenhuizhang.* FROM jifenhuizhang  jifenhuizhang 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.JifenhuizhangView" >
+		SELECT * FROM jifenhuizhang  jifenhuizhang <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
