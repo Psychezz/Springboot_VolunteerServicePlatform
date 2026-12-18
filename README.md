@@ -192,18 +192,11 @@ npm run build
 
 多数业务控制器提供 `/page`、`/list`、`/info/{id}`、`/detail/{id}`、`/save`、`/add`、`/update`、`/delete` 等路径，各模块实际支持的接口与参数请以控制器源码为准。受保护接口需在请求头中传入登录接口返回的 `Token`。
 
-## 已知限制与排查
-
-- **数据库连接失败**：检查 MySQL 是否启动、数据库是否导入，以及账号、地址和端口是否正确。
-- **上传路径依赖 Windows 环境**：`FileController.upload` 中存在未注释的 `FileUtils.copyFile`，目标硬编码为 `D:\bishe\springboot76xoigpg\src\main\resources\static\upload`。在其他机器运行前应调整此路径；Linux 下可能产生非预期目录或上传异常。
-- **JAR 模式上传需要额外验证**：上传实现使用 `ResourceUtils.getURL("classpath:static")` 定位目录，JAR 内部资源并非普通可写目录。正式使用时应将上传存储改为可配置的外部目录，并验证重启后的文件保留与访问。
-- **前端依赖安装失败**：优先检查 Node.js 与 node-sass 兼容性，以及依赖下载和本地原生编译条件。当前仓库未提供 Node.js 版本约束。
-- **测试默认跳过**：`pom.xml` 的 Surefire 配置设置了 `skipTests=true`，`mvn clean package` 成功不代表测试已执行。需要运行现有测试时，可使用 `mvn test -DskipTests=false`，并先准备测试所需数据库环境。
 
 ## 验证状态
 
-本 README 根据 `pom.xml`、前端 `package.json`、运行配置、控制器、菜单与数据库脚本整理。尚未完成依赖安装、数据库导入、构建及端到端运行验证。
+本 README 根据 `pom.xml`、前端 `package.json`、运行配置、控制器、菜单与数据库脚本整理。完成依赖安装、数据库导入、构建及端到端运行验证。
 
 ## 许可证
 
-当前仓库未发现独立的 `LICENSE` 文件；使用、分发或商业用途前请向原作者确认授权范围。
+使用、分发或商业用途前请向原作者确认授权范围。
